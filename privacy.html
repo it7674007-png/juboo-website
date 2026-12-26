@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité - Juboo</title>
+    <link href="assets/logo.png" rel="icon">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        juboo: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased bg-slate-100">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 hover:opacity-90 transition">
+                <img src="assets/logo.png" alt="Logo Juboo" class="w-10 h-10 rounded-xl bg-white p-1 object-contain">
+                <div class="flex items-center space-x-2">
+                    <span class="font-extrabold text-xl tracking-tight text-white">JUBOO</span>
+                    <span class="text-xs text-slate-400">| Confidentialité</span>
+                </div>
+            </a>
+
+            <a href="index.html" class="bg-juboo-600 hover:bg-juboo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition flex items-center space-x-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Retour au site</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+        <!-- TITLE CARD -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+            <div class="inline-flex items-center space-x-2 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Engagement de Protection des Données</span>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-900">Politique de Confidentialité</h1>
+            <p class="text-slate-500 text-sm">
+                Dernière mise à jour : 26 décembre 2026 • Conforme au traitement local et aux exigences Google Play Store.
+            </p>
+        </div>
+
+        <!-- SECTIONS CONTAINER -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8 text-sm leading-relaxed text-slate-700">
+
+            <!-- SECTION 1 -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="hard-drive" class="w-5 h-5 text-juboo-600"></i>
+                    <span>1. Vos données restent dans votre carnet</span>
+                </h2>
+                <p>
+                    L'application <strong>Juboo</strong> (en versions Mobile et Web) est conçue selon le principe du <em>Privacy-by-Design</em> et du stockage local prioritaire :
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                    <li>Vos données financières, vos carnets de dettes (ardoises), votre journal de caisse du soir, vos tontines et votre stock sont enregistrés <strong>sur votre appareil</strong> (base de données Room pour l'application Android, LocalStorage pour l'application Web).</li>
+                    <li>Juboo n'envoie votre carnet à personne. La seule chose que l'application Android nous envoie est l'avis que vous décidez de nous écrire (voir la partie 4).</li>
+                    <li>Si la <strong>sauvegarde Google</strong> de votre téléphone est activée, Google peut garder une copie du carnet dans votre propre compte Google, pour le remettre sur un nouveau téléphone. Vous pouvez la couper dans les réglages du téléphone.</li>
+                    <li>Aucun compte obligatoire ni serveur tiers n'est nécessaire pour faire fonctionner le carnet au quotidien.</li>
+                    <li>Vos données ne sont ni vendues, ni louées, ni transmises à des régies publicitaires.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 2 -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="key" class="w-5 h-5 text-blue-600"></i>
+                    <span>2. Autorisations demandées sur l'appareil Android</span>
+                </h2>
+                <p>
+                    Pour fournir ses fonctionnalités de gestion de boutique et de relances clients, l'application Android Juboo peut demander les autorisations suivantes :
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="font-bold text-slate-800 text-xs flex items-center space-x-1.5">
+                            <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Lecture des Contacts (READ_CONTACTS)</span>
+                        </span>
+                        <p class="text-xs text-slate-500">
+                            Utilisé uniquement pour vous permettre de sélectionner un client dans votre répertoire lors de la création d'une ardoise ou d'un prêt. Vos contacts ne sont pas transférés sur internet.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="font-bold text-slate-800 text-xs flex items-center space-x-1.5">
+                            <i data-lucide="bell" class="w-4 h-4 text-amber-600"></i>
+                            <span>Notifications (POST_NOTIFICATIONS)</span>
+                        </span>
+                        <p class="text-xs text-slate-500">
+                            Sert à vous rappeler d'effectuer votre bilan de caisse chaque soir ou d'avertir des retards sur les promesses de règlement.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="font-bold text-slate-800 text-xs flex items-center space-x-1.5">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-purple-600"></i>
+                            <span>Lecture des notifications de paiement</span>
+                        </span>
+                        <p class="text-xs text-slate-500">
+                            Facultatif, et seulement après votre accord. Juboo lit les notifications des applications Wave, Orange Money et Max it pour annoncer et noter les paiements que vous recevez : nom, numéro, montant. Ces informations restent dans votre carnet. Juboo ignore les autres notifications et ne lit pas vos SMS.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="font-bold text-slate-800 text-xs flex items-center space-x-1.5">
+                            <i data-lucide="battery-charging" class="w-4 h-4 text-rose-600"></i>
+                            <span>Exemption d'optimisation de batterie</span>
+                        </span>
+                        <p class="text-xs text-slate-500">
+                            Évite que le téléphone coupe vos rappels et la lecture des paiements.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3 -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="message-square" class="w-5 h-5 text-green-600"></i>
+                    <span>3. Relances Clients (WhatsApp & SMS)</span>
+                </h2>
+                <p>
+                    Lorsque vous utilisez le bouton <strong>"Relancer"</strong>, Juboo génère un message texte pré-rempli et ouvre votre application de messagerie (WhatsApp ou SMS).
+                    <strong>L'envoi effectif du message est toujours initié et confirmé par vous-même.</strong> Juboo n'envoie aucun message automatique en arrière-plan à votre insu.
+                </p>
+            </section>
+
+            <!-- SECTION 4 : LES AVIS -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-orange-500"></i>
+                    <span>4. Les avis que vous nous envoyez</span>
+                </h2>
+                <p>
+                    Dans l'application Android, le bouton <strong>« Donner mon avis »</strong> vous permet de nous écrire. C'est facultatif : Juboo fonctionne de la même façon si vous ne l'utilisez pas.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                    <li><strong>Ce qui est envoyé :</strong> votre choix (j'aime, un problème ou une idée), votre message, la date, le modèle du téléphone, la langue, et les versions d'Android et de Juboo. Votre numéro WhatsApp est envoyé seulement si vous l'écrivez.</li>
+                    <li><strong>Ce qui n'est jamais envoyé avec :</strong> votre carnet, vos clients, vos montants et vos contacts.</li>
+                    <li><strong>À quoi ça sert :</strong> corriger les problèmes, améliorer Juboo, et vous répondre si vous avez laissé votre numéro. Rien d'autre.</li>
+                    <li><strong>Où c'est gardé :</strong> chez Supabase, notre hébergeur, sur un serveur situé en Europe (Irlande). L'envoi est chiffré. Comme tout service sur internet, l'hébergeur voit l'adresse IP de la connexion.</li>
+                    <li><strong>Qui peut lire :</strong> l'équipe Juboo seulement. Vos avis ne sont ni vendus, ni publiés.</li>
+                    <li><strong>Sans internet :</strong> l'avis attend sur votre téléphone et part quand la connexion revient.</li>
+                    <li><strong>Pour le faire effacer :</strong> écrivez-nous (partie 7) avec la date et les premiers mots de votre avis.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 5 -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="download-cloud" class="w-5 h-5 text-indigo-600"></i>
+                    <span>5. Sauvegarde, Restauration et Exportation</span>
+                </h2>
+                <p>
+                    Vous êtes l'unique propriétaire de vos données :
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                    <li>Vous pouvez à tout moment générer et télécharger un fichier de sauvegarde au format <code>.json</code>.</li>
+                    <li>Vous pouvez réimporter ce fichier sur un nouvel appareil ou dans l'application web pour restaurer l'intégralité de votre carnet.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 6 -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
+                    <span>6. Suppression des Données & Droits de l'utilisateur</span>
+                </h2>
+                <p>
+                    Pour supprimer l'intégralité de vos données Juboo :
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                    <li><strong>Sur l'application Web :</strong> Cliquez sur le bouton de réinitialisation ou videz le stockage de votre navigateur (LocalStorage).</li>
+                    <li><strong>Sur l'application Android :</strong> Effacez les données de l'application via les réglages Android ou désinstallez simplement l'application. Toutes les données locales seront définitivement supprimées. Si la sauvegarde Google du téléphone est activée, supprimez aussi la copie de Juboo dans votre compte Google.</li>
+                    <li><strong>Les avis envoyés :</strong> ils ne partent pas avec l'application. Demandez-nous de les effacer (partie 7).</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 7 -->
+            <section class="space-y-3 pt-4 border-t border-slate-100">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2">
+                    <i data-lucide="mail" class="w-5 h-5 text-juboo-600"></i>
+                    <span>7. Contact & Support</span>
+                </h2>
+                <p>
+                    Pour toute question concernant cette politique de confidentialité ou le fonctionnement de Juboo, vous pouvez nous contacter :
+                </p>
+                <div class="bg-slate-900 text-white p-4 rounded-xl space-y-1 text-xs">
+                    <p class="font-bold text-emerald-400">Équipe Juboo - Carnet Digital du Commerçant</p>
+                    <p>Sénégal • Afrique de l'Ouest</p>
+                    <p class="text-slate-400">Email : jubooapp@gmail.com</p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                <span class="font-bold text-slate-700">Juboo</span> © 2026 • Tous droits réservés
+            </div>
+            <div class="flex space-x-4">
+                <a href="index.html" class="hover:underline text-slate-600">Accueil</a>
+                <a href="privacy.html" class="hover:underline text-juboo-700 font-bold">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
