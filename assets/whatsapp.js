@@ -1,7 +1,7 @@
 // Juboo s'installe par WhatsApp : le vendeur envoie l'application et le code d'activation.
 //
-// Avant d'ouvrir WhatsApp, une fenêtre dit honnêtement où en est Juboo — une première version,
-// qu'on améliore avec ceux qui l'utilisent — et rappelle l'offre de lancement. Tout lien marqué
+// Avant d'ouvrir WhatsApp, une fenêtre dit honnêtement où en est Juboo — en test,
+// qu'on améliore avec ceux qui l'utilisent — et rappelle l'essai gratuit. Tout lien marqué
 // `data-whatsapp` passe par elle, sur l'accueil comme à la fin d'une leçon.
 (() => {
   const NUMERO = '221775543487';
@@ -17,8 +17,6 @@
       font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     .wa-carte h2{margin:0 0 12px;font-size:20px;color:#1A1B4B}
     .wa-carte p{margin:0 0 12px;font-size:16px;line-height:1.5}
-    .wa-carte .wa-offre{background:#FFF3E0;border-left:4px solid #F99F1B;border-radius:10px;
-      padding:10px 12px}
     .wa-carte .wa-boutons{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
     .wa-carte button,.wa-carte a{font:inherit;font-weight:700;font-size:16px;border-radius:12px;
       padding:12px 16px;text-decoration:none;cursor:pointer;border:0}
@@ -34,11 +32,9 @@
     voile.innerHTML = `
       <div class="wa-carte" role="dialog" aria-modal="true" aria-labelledby="wa-titre">
         <h2 id="wa-titre">Avant de continuer</h2>
-        <p>Juboo en est à sa <b>première version</b>. Il reste sans doute des choses à
+        <p>Juboo est encore <b>en test</b>. Il reste sans doute des choses à
           améliorer : vos remarques nous aideront à le faire.</p>
-        <p class="wa-offre"><b>Offre de lancement :</b> Juboo <b>à vie pour 10 000 F</b>, moins
-          cher qu'une année (12 000 F). Réservé aux dix premiers clients.</p>
-        <p>Sur WhatsApp, nous vous envoyons l'application. Elle commence par <b>30 jours d'essai gratuit</b>, avec toutes les fonctions : vous ne payez que si elle vous est utile.</p>
+        <p>Sur WhatsApp, nous vous envoyons l'application. Elle commence par <b>30 jours d'essai gratuit</b>, avec toutes les fonctions. Ensuite, vous continuez gratuitement avec des limites, ou vous choisissez un forfait.</p>
         <div class="wa-boutons">
           <button type="button" class="wa-annuler">Annuler</button>
           <a class="wa-ok" href="${lien}" target="_blank" rel="noopener">Continuer sur WhatsApp</a>
