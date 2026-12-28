@@ -53,6 +53,7 @@ let orange = null;
 let commande = null;
 let tour = 0;
 let seulConnexion = false; // abonnement.html?connexion : se connecter sans rien acheter
+let prevu = memoire.lire('pour'); // l'adresse du compte de Juboo, donnée par le lien de l'e-mail
 
 // --- Le compte Google, par Supabase ------------------------------------------------------------------------
 const b64 = (o) => btoa(String.fromCharCode(...o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
@@ -62,6 +63,7 @@ async function seConnecter() {
   const empreinte = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret))));
   memoire.garder('secret', secret);
   const q = new URLSearchParams({ provider: 'google', redirect_to: location.origin + location.pathname, code_challenge: empreinte, code_challenge_method: 's256' });
+  if (prevu) q.set('login_hint', prevu);
   location.assign(`${API}/auth/v1/authorize?${q}`);
 }
 
@@ -142,11 +144,15 @@ async function suivre(fois) {
   aller('attente');
 }
 
+const surTelephone = /Android/.test(navigator.userAgent);
+
 // --- Les écrans ----------------------------------------------------------------------------------------------------
 const djou = (nom, alt) => `<img src="assets/guide/${nom}.webp" alt="${alt}">`;
 const whatsapp = (texte, titre) => `<a class="btn wa" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}" rel="noopener">${titre}</a>`;
 const alerte = () => (message ? `<p class="erreur" role="alert">${sur(message)}</p>` : '');
 const compte = () => (session ? `<p class="compte">Connecté : ${sur(session.mail)} <button class="lien" data-a="sortir">Changer de compte</button></p>` : '');
+/** Payer avec un autre compte que celui de Juboo : l'abonnement resterait introuvable dans l'application. */
+const autreCompte = () => (session && prevu && session.mail.toLowerCase() !== prevu.toLowerCase() ? `<p class="erreur" role="alert">Dans Juboo, votre compte est <b>${sur(prevu)}</b>. Ici, vous êtes connecté avec <b>${sur(session.mail)}</b>. <button class="lien" data-a="google">Prendre le compte de Juboo</button></p>` : '');
 const recap = () => `<dl class="lignes"><div><dt>Forfait</dt><dd>${FORFAITS[choix.forfait].nom}</dd></div><div><dt>Durée</dt><dd>${choix.mois} mois</dd></div><div><dt>Valable jusqu'au</dt><dd>${finPrevue()}</dd></div><div><dt>À payer</dt><dd>${francs(total())}</dd></div></dl>`;
 const etatActuel = () => abonnements.map((a) => `<p class="actuel"><b>${FORFAITS[a.forfait].nom}</b> est payé jusqu'au ${jour(a.fin)}.</p>`).join('');
 const conseil = () => { for (const [a, b] of [[3, 5], [6, 10], [12, 15]]) if (choix.mois < a) return `À partir de ${a} mois, vous payez ${b}\u00a0% de moins.`; return 'Vous avez la plus grande réduction.'; };
@@ -169,10 +175,10 @@ const ecrans = {
     <p class="aide">${conseil()}</p>${compte()}
     <div class="pied"><div class="total"><small>Jusqu'au ${finPrevue()}${reduction(choix.mois) ? `<br><b class="eco">Vous économisez ${francs(plein() - total())}</b>` : ''}</small><span>${reduction(choix.mois) ? `<s>${francs(plein())}</s>` : ''}<strong>${francs(total())}</strong></span></div>${boutonsPayer()}</div>`,
 
-  compte: () => `<button class="lien" data-a="choix">‹ Retour</button><h1>À qui est cet abonnement ?</h1><p class="sous">Prenez le même compte Google dans Juboo : c'est lui qui retrouve votre abonnement, même sur un nouveau téléphone.</p>${alerte()}${seulConnexion ? '' : recap()}
+  compte: () => `<button class="lien" data-a="choix">‹ Retour</button><h1>À qui est cet abonnement ?</h1><p class="sous">${prevu ? `Prenez <b>${sur(prevu)}</b>, le compte de votre Juboo : c'est lui qui retrouve votre abonnement.` : 'Prenez le même compte Google dans Juboo : c\'est lui qui retrouve votre abonnement, même sur un nouveau téléphone.'}</p>${alerte()}${seulConnexion ? '' : recap()}
     <button class="btn google" data-a="google" ${occupe ? 'disabled' : ''}>Continuer avec Google</button><p class="aide">${seulConnexion ? '' : `Vous paierez ensuite avec ${MOYENS[choix.moyen]}. `}Nous gardons le nom, l'adresse et la photo de ce compte, et vos achats. <a href="privacy.html">Confidentialité</a></p>`,
 
-  payer: () => `<button class="lien" data-a="choix">‹ Retour</button><h1>Tout est bon ?</h1>${alerte()}${recap()}
+  payer: () => `<button class="lien" data-a="choix">‹ Retour</button><h1>Tout est bon ?</h1>${alerte()}${autreCompte()}${recap()}
     <button class="btn ${choix.moyen === 'wave' ? 'wave' : 'om'}" data-a="payer" ${occupe ? 'disabled' : ''}>${occupe ? 'Un instant…' : `Payer avec ${MOYENS[choix.moyen]}`}</button>${compte()}`,
 
   orange: () => `<h1>Payez ${francs(orange.montant)} avec Orange Money</h1><p class="sous">Ouvrez votre application, validez, puis revenez ici.</p>
@@ -183,7 +189,7 @@ const ecrans = {
 
   verification: () => `<div class="centre">${djou('attend', 'Djou attend')}<h1>On vérifie votre paiement…</h1><p class="sous" role="status">Cela prend quelques secondes.</p></div>`,
 
-  fini: () => `<div class="centre">${djou('fete', 'Djou fait la fête')}<h1>C'est payé, merci !</h1><p class="sous">Ouvrez Juboo et connectez-vous avec le même compte Google${session ? ` : <b>${sur(session.mail)}</b>` : ''}.</p>${etatActuel()}<button class="lien" data-a="choix">Ajouter des mois</button></div>`,
+  fini: () => `<div class="centre">${djou('fete', 'Djou fait la fête')}<h1>C'est payé, merci !</h1>${etatActuel()}${surTelephone ? `<a class="btn suite" href="juboo://ouvrir">Ouvrir Juboo</a><p class="aide">Vous pouvez aussi fermer cette page : Juboo trouvera votre abonnement à sa prochaine ouverture.</p>` : `<p class="sous">Ouvrez Juboo sur votre téléphone : il trouvera votre abonnement tout seul.</p>`}<p class="aide">Dans Juboo, le compte doit être le même${session ? ` : <b>${sur(session.mail)}</b>` : ''}.</p><button class="lien" data-a="choix">Ajouter des mois</button></div>`,
 
   attente: () => `<div class="centre">${djou('attend', 'Djou attend')}<h1>Le paiement n'est pas encore confirmé</h1><p class="sous">Si vous avez payé, ne payez pas une deuxième fois. La confirmation peut prendre un moment.</p><button class="btn suite" data-a="revoir">Vérifier encore</button><p></p>${aide()}<button class="lien" data-a="choix">Je n'ai pas payé</button></div>`,
 
@@ -222,7 +228,7 @@ page.addEventListener('click', (ev) => {
   if (moyen) seulConnexion = false;
   if (moyen) return aller(session ? 'payer' : 'compte');
   if (a === 'choix') { tour++; return aller('choix'); }
-  if (a === 'google') { if (ecran === 'compte') memoire.garder('suite', seulConnexion ? 'choix' : 'payer'); return faire(seConnecter); }
+  if (a === 'google') { if (ecran === 'compte' || ecran === 'payer') memoire.garder('suite', seulConnexion ? 'choix' : 'payer'); return faire(seConnecter); }
   if (a === 'payer') return faire(payer);
   if (a === 'revoir') { aller('verification'); return suivre(8); }
   if (a === 'sortir') { seDeconnecter(); return aller('choix'); }
@@ -235,6 +241,13 @@ addEventListener('pageshow', (e) => { if (e.persisted) { occupe = false; dessine
 // --- L'arrivée sur la page ----------------------------------------------------------------------------------------------
 (async () => {
   const q = new URLSearchParams(location.search);
+  const pour = /^#pour=([\w-]{4,400})$/.exec(location.hash)?.[1];
+  if (pour) {
+    try {
+      const a = new TextDecoder().decode(Uint8Array.from(atob(pour.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)));
+      if (/^[^\s@<>]+@[^\s@<>]+$/.test(a)) { prevu = a; memoire.garder('pour', a); }
+    } catch { /* lien abîmé : on fait sans */ }
+  }
   history.replaceState(null, '', location.pathname);
   const recue = q.get('commande');
   if (/^[0-9a-f-]{36}$/.test(recue ?? '')) { commande = recue; memoire.garder('commande', recue); }
