@@ -7,8 +7,8 @@ const CLE_PUBLIQUE = 'sb_publishable_Z_fopAd_wiiehTjjkNVQkQ_xGCxYTWf';
 const WHATSAPP = '221775543487';
 
 const FORFAITS = {
-  boutique: { nom: 'Boutique', prix: 1000, d: '30 clients qui doivent, 500 ventes par mois, 2 mois de bilans. Vos paiements Wave sont lus à voix haute.' },
-  boutique_plus: { nom: 'Boutique Plus', prix: 2500, d: '200 clients qui doivent, 5 000 ventes par mois, 12 mois de bilans. Vos paiements Wave se notent tout seuls.' },
+  boutique: { nom: 'Boutique', prix: 1500, d: '30 clients qui doivent, 500 ventes par mois, 2 mois de bilans. Vos paiements Wave sont lus à voix haute.' },
+  boutique_plus: { nom: 'Boutique Plus', prix: 3000, d: '200 clients qui doivent, 5 000 ventes par mois, 12 mois de bilans. Vos paiements Wave se notent tout seuls.' },
 };
 const MOYENS = { wave: 'Wave', orange: 'Orange Money' };
 const MAX = 60;
