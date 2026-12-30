@@ -60,7 +60,7 @@
             </div>
             <h1 class="text-3xl font-extrabold text-slate-900">Politique de Confidentialité</h1>
             <p class="text-slate-500 text-sm">
-                Dernière mise à jour : 28 décembre 2026 • Conforme au traitement local et aux exigences Google Play Store.
+                Dernière mise à jour : 30 décembre 2026 • Conforme au traitement local et aux exigences Google Play Store.
             </p>
         </div>
 
@@ -78,7 +78,7 @@
                 </p>
                 <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
                     <li>Vos données financières, vos carnets de dettes (ardoises), votre journal de caisse du soir, vos tontines et votre stock sont enregistrés <strong>sur votre appareil</strong> (base de données Room pour l'application Android, LocalStorage pour l'application Web).</li>
-                    <li>Juboo n'envoie votre carnet à personne. L'application Android nous envoie seulement l'avis que vous décidez de nous écrire (voir la partie 4) et, si vous vous connectez avec Google, de quoi retrouver votre abonnement (voir la partie 5).</li>
+                    <li>Juboo n'envoie votre carnet à personne. L'application Android envoie seulement trois choses, et seulement quand vous le décidez : l'avis que vous nous écrivez (partie 4), de quoi retrouver votre abonnement si vous vous connectez avec Google (partie 5), et la photo de la page de cahier que vous faites recopier (partie 6).</li>
                     <li>Si la <strong>sauvegarde Google</strong> de votre téléphone est activée, Google peut garder une copie du carnet dans votre propre compte Google, pour le remettre sur un nouveau téléphone. Vous pouvez la couper dans les réglages du téléphone.</li>
                     <li>Aucun compte obligatoire ni serveur tiers n'est nécessaire pour faire fonctionner le carnet au quotidien.</li>
                     <li>Vos données ne sont ni vendues, ni louées, ni transmises à des régies publicitaires.</li>
@@ -165,7 +165,7 @@
                     <li><strong>Où c'est gardé :</strong> chez Supabase, notre hébergeur, sur un serveur situé en Europe (Irlande). L'envoi est chiffré. Comme tout service sur internet, l'hébergeur voit l'adresse IP de la connexion.</li>
                     <li><strong>Qui peut lire :</strong> l'équipe Juboo seulement. Vos avis ne sont ni vendus, ni publiés.</li>
                     <li><strong>Sans internet :</strong> l'avis attend sur votre téléphone et part quand la connexion revient.</li>
-                    <li><strong>Pour le faire effacer :</strong> écrivez-nous (partie 8) avec la date et les premiers mots de votre avis.</li>
+                    <li><strong>Pour le faire effacer :</strong> écrivez-nous (partie 9) avec la date et les premiers mots de votre avis.</li>
                 </ul>
             </section>
 
@@ -187,15 +187,35 @@
                     <li><strong>Dans l'application, si vous vous connectez avec Google :</strong> à son ouverture, Juboo demande à notre serveur jusqu'à quand votre abonnement est payé. Il envoie pour cela une empreinte du téléphone, un code qui ne dit ni son modèle ni son numéro, car un abonnement marche sur deux téléphones. Votre carnet n'est jamais envoyé.</li>
                     <li><strong>Les e-mails :</strong> nous vous écrivons seulement si vous le demandez dans l'application, pour vous expliquer comment vous abonner. Nous gardons la date de l'envoi.</li>
                     <li><strong>Dans votre navigateur :</strong> la page retient votre connexion et votre choix de forfait. « Changer de compte » efface la connexion.</li>
-                    <li><strong>Pour effacer votre compte :</strong> dans l'application, ouvrez Réglages, « Mon abonnement », puis « Supprimer mon compte ». Vous pouvez aussi nous écrire (partie 8) depuis la même adresse e-mail. L'abonnement en cours est alors perdu. Nous gardons la trace des ventes pour nos comptes, sans votre nom ni votre adresse.</li>
+                    <li><strong>Pour effacer votre compte :</strong> dans l'application, ouvrez Réglages, « Mon abonnement », puis « Supprimer mon compte ». Vous pouvez aussi nous écrire (partie 9) depuis la même adresse e-mail. L'abonnement en cours est alors perdu. Nous gardons la trace des ventes pour nos comptes, sans votre nom ni votre adresse.</li>
                 </ul>
             </section>
 
-            <!-- SECTION 6 -->
+            <!-- SECTION 6 : LE CAHIER RECOPIÉ -->
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
+                    <i data-lucide="camera" class="w-5 h-5 text-orange-500"></i>
+                    <span>6. Les pages de cahier que vous faites recopier</span>
+                </h2>
+                <p>
+                    Dans l'application Android, <strong>« Recopier mon cahier »</strong> lit la photo d'une page de votre cahier et vous propose les lignes à ajouter. C'est facultatif, et Juboo vous demande votre accord avant le premier envoi.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                    <li><strong>Ce qui est envoyé :</strong> la partie de la photo que vous avez cadrée, ce que vous dites y trouver (clients, ventes, stock…), la date du jour, la langue, votre forfait et un numéro tiré au hasard, qui sert à compter vos pages. Ce numéro ne dit pas qui vous êtes. Le reste de votre carnet n'est pas envoyé.</li>
+                    <li><strong>Ce que la page peut contenir :</strong> les noms, les numéros et les dettes de vos clients. Cadrez seulement ce que vous voulez faire lire : pas de code secret, ni de pièce d'identité.</li>
+                    <li><strong>Qui lit la photo :</strong> Claude, une intelligence artificielle de la société Anthropic (États-Unis). La photo passe par notre serveur, chez Supabase, qui la transmet sans la garder. L'envoi est chiffré.</li>
+                    <li><strong>Combien de temps :</strong> Anthropic efface la photo et la réponse dans les 30 jours. Elle peut les garder plus longtemps si la loi l'exige ou si le contenu enfreint ses règles d'utilisation. Elle ne s'en sert pas pour entraîner son intelligence artificielle.</li>
+                    <li><strong>Ce que nous gardons :</strong> pour chaque page, le numéro tiré au hasard, la date, si la lecture a réussi, le nombre de lignes et ce que la lecture a consommé. Ni la photo, ni ce qui est écrit dessus.</li>
+                    <li><strong>Sur votre téléphone :</strong> Juboo efface sa copie de la photo quand les lignes sont ajoutées, ou quand vous touchez « Tout effacer ». Une photo choisie dans votre galerie reste dans votre galerie.</li>
+                    <li><strong>Rien n'entre dans votre carnet sans vous :</strong> l'intelligence artificielle peut se tromper, et vous vérifiez chaque ligne avant de l'ajouter.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 7 -->
             <section class="space-y-3">
                 <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
                     <i data-lucide="download-cloud" class="w-5 h-5 text-indigo-600"></i>
-                    <span>6. Sauvegarde, Restauration et Exportation</span>
+                    <span>7. Sauvegarde, Restauration et Exportation</span>
                 </h2>
                 <p>
                     Vous êtes l'unique propriétaire de vos données :
@@ -206,11 +226,11 @@
                 </ul>
             </section>
 
-            <!-- SECTION 7 -->
+            <!-- SECTION 8 -->
             <section class="space-y-3">
                 <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
                     <i data-lucide="trash-2" class="w-5 h-5 text-rose-600"></i>
-                    <span>7. Suppression des Données & Droits de l'utilisateur</span>
+                    <span>8. Suppression des Données & Droits de l'utilisateur</span>
                 </h2>
                 <p>
                     Pour supprimer l'intégralité de vos données Juboo :
@@ -218,16 +238,17 @@
                 <ul class="list-disc pl-5 space-y-1 text-slate-600">
                     <li><strong>Sur l'application Web :</strong> Cliquez sur le bouton de réinitialisation ou videz le stockage de votre navigateur (LocalStorage).</li>
                     <li><strong>Sur l'application Android :</strong> Effacez les données de l'application via les réglages Android ou désinstallez simplement l'application. Toutes les données locales seront définitivement supprimées. Si la sauvegarde Google du téléphone est activée, supprimez aussi la copie de Juboo dans votre compte Google.</li>
-                    <li><strong>Les avis envoyés :</strong> ils ne partent pas avec l'application. Demandez-nous de les effacer (partie 8).</li>
+                    <li><strong>Les avis envoyés :</strong> ils ne partent pas avec l'application. Demandez-nous de les effacer (partie 9).</li>
                     <li><strong>Votre compte d'abonnement :</strong> il ne part pas non plus avec l'application (partie 5).</li>
+                    <li><strong>Les pages de cahier recopiées :</strong> Juboo n'en garde pas de copie sur son serveur (partie 6).</li>
                 </ul>
             </section>
 
-            <!-- SECTION 8 -->
+            <!-- SECTION 9 -->
             <section class="space-y-3 pt-4 border-t border-slate-100">
                 <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2">
                     <i data-lucide="mail" class="w-5 h-5 text-juboo-600"></i>
-                    <span>8. Contact & Support</span>
+                    <span>9. Contact & Support</span>
                 </h2>
                 <p>
                     Pour toute question concernant cette politique de confidentialité ou le fonctionnement de Juboo, vous pouvez nous contacter :
